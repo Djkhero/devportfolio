@@ -1,104 +1,111 @@
+
 ---
 import { siteConfig } from "../config";
-const hasProjects = siteConfig.projects && siteConfig.projects.length > 0;
+import ProjectVisual from "./ProjectVisual.astro";
+
+const themes: Record<string, string> = {
+  sage: "bg-[#E4EBE1]",
+  terracotta: "bg-[#F2E0D1]",
+  mustard: "bg-[#F4EACD]",
+  rose: "bg-[#EFDDD2]",
+};
 ---
 
-{
-  hasProjects && (
-    <section id="projects" class="p-8 sm:p-12 md:p-16 lg:p-24">
-      <div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
-          <div class="lg:col-span-4">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl xl:text-7xl font-bold text-gray-900">
-              Projects
-            </h2>
-            <div
-              class="w-[75px] h-[5px] mt-2 rounded-full"
-              style={`background-color: ${siteConfig.accentColor}`}
-            />
-          </div>
+<section id="projects" class="bg-ivory text-charcoal">
+  <div class="mx-auto max-w-7xl px-6 py-12 md:px-12 lg:py-16">
 
-          <div class="lg:col-span-8">
-            <div class="space-y-8">
-              {siteConfig.projects.map((project, index) => {
-                const Component = project.link ? "a" : "div";
-                const linkProps = project.link
-                  ? {
-                      href: project.link,
-                      target: "_blank",
-                      rel: "noopener noreferrer",
-                    }
-                  : {};
+    <!-- Section introduction -->
+    <div class="border-b border-border pb-5">
+      <span class="font-mono text-xs uppercase
+                   tracking-wider text-terracotta">
+        02 / Selected Work
+      </span>
+    </div>
 
-                return (
-                  <div class="group relative">
-                    <Component
-                      {...linkProps}
-                      class={`block relative p-4 sm:p-6 md:p-8 bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 transition-all duration-300 ${
-                        project.link
-                          ? "hover:bg-white hover:shadow-xl hover:border-gray-300 hover:-translate-y-1"
-                          : ""
-                      }`}
-                    >
-                      {project.link && (
-                        <div class="absolute top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center bg-gray-900 rounded-full text-white transition-all duration-300 group-hover:bg-gray-700">
-                          <svg
-                            class="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              d="M7 17L17 7M17 7H7M17 7V17"
-                            />
-                          </svg>
-                        </div>
-                      )}
+    <div class="py-10">
+      <h2 class="font-display text-5xl sm:text-6xl">
+        Ideas into systems.
+      </h2>
 
-                      <div class="space-y-4">
-                        <div>
-                          <span
-                            class="text-sm font-mono"
-                            style={{ color: siteConfig.accentColor }}
-                          >
-                            0{index + 1}
-                          </span>
-                          <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
-                            {project.name}
-                          </h3>
-                        </div>
+      <p class="mt-4 max-w-2xl text-lg text-muted">
+        Exploring complex problems through software,
+        artificial intelligence and data.
+      </p>
+    </div>
 
-                        <p
-                          class={`text-base sm:text-lg text-gray-600 leading-relaxed ${project.link ? "pr-12 sm:pr-14 md:pr-16" : ""}`}
-                        >
-                          {project.description}
-                        </p>
+    <!-- Project showcase -->
+    <div class="grid gap-6 md:grid-cols-2">
 
-                        {project.skills && project.skills.length > 0 && (
-                          <div class="flex flex-wrap gap-1.5 sm:gap-2 pt-2">
-                            {project.skills.map((skill) => (
-                              <span
-                                class={`px-2.5 sm:px-3 py-1 sm:py-1.5 bg-gray-900 text-white rounded-md sm:rounded-lg text-xs sm:text-sm font-medium transition-all duration-300 ${
-                                  project.link ? "group-hover:bg-gray-800" : ""
-                                }`}
-                              >
-                                {skill}
-                              </span>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </Component>
-                  </div>
-                );
-              })}
+      {
+        siteConfig.projects.map((project, index) => (
+          <article
+            class:list={[
+              "flex flex-col overflow-hidden",
+              themes[project.theme] || themes.sage,
+              index === 0 ? "md:col-span-2" : "",
+            ]}
+          >
+
+            <!-- Architecture illustration -->
+            <div class="relative px-6 pt-8 md:px-10">
+              <ProjectVisual
+                visual={project.visual}
+                logo={project.logo}
+                name={project.name}
+              />
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
+
+            <!-- Project information -->
+            <div class="flex flex-1 flex-col p-6 md:p-10">
+
+              <div class="flex flex-wrap items-center
+                          justify-between gap-3">
+                <span class="font-mono text-xs uppercase
+                             tracking-wider text-forest">
+                  {String(index + 1).padStart(2, "0")} /
+                  {" "}{project.category}
+                </span>
+
+                <span class="font-mono text-xs text-muted">
+                  {project.status}
+                </span>
+              </div>
+
+              <h3 class="mt-5 font-display text-4xl
+                         sm:text-5xl">
+                {project.name}
+              </h3>
+
+              <p class="mt-4 max-w-3xl text-base
+                        leading-relaxed md:text-lg">
+                {project.description}
+              </p>
+
+              <p class="mt-6 border-t border-black/10 pt-4
+                        font-mono text-xs uppercase
+                        leading-relaxed text-forest">
+                {project.skills.join(" / ")}
+              </p>
+
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-6 self-start border-b
+                         border-forest pb-1
+                         font-medium text-forest
+                         hover:text-terracotta"
+                >
+                  Explore project ↗
+                </a>
+              )}
+
+            </div>
+          </article>
+        ))
+      }
+
+    </div>
+  </div>
+</section>
