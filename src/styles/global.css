@@ -1,5 +1,62 @@
+
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Creative Engineering — Design System */
+
+@theme {
+  --font-sans: "IBM Plex Sans Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-ivory: #fffcf6;
+  --color-charcoal: #252525;
+  --color-terracotta: #a64427;
+  --color-forest: #305d4e;
+  --color-mustard: #edbd4e;
+  --color-muted: #716c64;
+  --color-border: #dcd3c5;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-sans);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+code, pre, .technical-label {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background-color: var(--color-mustard);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
